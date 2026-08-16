@@ -1,0 +1,138 @@
+<!--
+  Nama        : [ISI NAMA LENGKAP KAMU]
+  NIM         : [ISI NIM KAMU]
+  Kelas       : IF201
+  Mata Kuliah : Pemrograman Web 1 - UAS
+  Halaman     : Kalkulator BMI
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulator BMI — GerakSehat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-geraksehat sticky-top">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-custom" href="index.html">GerakSehat</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link" href="program.html">Program</a></li>
+          <li class="nav-item"><a class="nav-link active" href="kalkulator.html">Kalkulator BMI</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero pb-3">
+    <div class="container">
+      <p class="hero-eyebrow">Cek sekali, evaluasi tiap bulan</p>
+      <h1 style="font-size: clamp(2rem, 4vw, 2.8rem);">Kalkulator IMT (Indeks Massa Tubuh)</h1>
+      <p class="fs-5 mt-3" style="max-width: 40rem;">
+        Masukkan tinggi dan berat badanmu untuk melihat kategori IMT secara umum.
+        Ini alat bantu edukasi, <strong>bukan pengganti diagnosis tenaga medis</strong>.
+      </p>
+    </div>
+  </header>
+
+  <section class="section pt-2">
+    <div class="container">
+      <div class="row g-5">
+
+        <!-- ===== FORM KALKULATOR ===== -->
+        <div class="col-lg-6 reveal">
+          <div class="card-gerak">
+            <form id="form-bmi" class="form-gerak" novalidate>
+              <div class="mb-3">
+                <label for="tinggi">Tinggi badan (cm)</label>
+                <input type="number" class="form-control" id="tinggi" min="50" max="250" step="0.1" placeholder="Contoh: 165" required>
+              </div>
+              <div class="mb-3">
+                <label for="berat">Berat badan (kg)</label>
+                <input type="number" class="form-control" id="berat" min="10" max="300" step="0.1" placeholder="Contoh: 60" required>
+              </div>
+              <div class="mb-3">
+                <label for="usia">Usia (tahun) <span class="text-muted fw-normal">— opsional</span></label>
+                <input type="number" class="form-control" id="usia" min="1" max="120" placeholder="Contoh: 21">
+              </div>
+              <button type="submit" class="btn-gerak w-100">Hitung IMT</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- ===== HASIL ===== -->
+        <div class="col-lg-6 reveal">
+          <div id="hasil-bmi-wrap" class="hasil-bmi d-none">
+            <div class="angka" id="bmi-angka">0.0</div>
+            <div class="kategori" id="bmi-kategori">—</div>
+            <p class="mt-3 mb-0" id="bmi-saran" style="font-family: var(--font-body); font-size: 0.95rem;"></p>
+          </div>
+          <div id="hasil-kosong" class="card-gerak text-center text-muted">
+            <p class="mb-0">Hasil perhitungan akan muncul di sini setelah kamu menekan tombol "Hitung IMT".</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== REFERENSI KATEGORI (LIST) ===== -->
+      <div class="row mt-5 reveal">
+        <div class="col-lg-8">
+          <p class="section-eyebrow">Referensi</p>
+          <h2 class="h4 mb-3">Kategori IMT secara umum</h2>
+          <ul class="fs-6">
+            <li><strong>Di bawah 18.5</strong> — Kurus</li>
+            <li><strong>18.5 – 24.9</strong> — Normal</li>
+            <li><strong>25.0 – 29.9</strong> — Gemuk</li>
+            <li><strong>30.0 ke atas</strong> — Obesitas</li>
+          </ul>
+          <p class="text-muted" style="font-size: 0.9rem;">
+            Kategori ini adalah acuan umum untuk edukasi. Kondisi tiap orang berbeda-beda,
+            jadi hasil di atas <em>bukan diagnosis medis</em>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-gerak">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h3 class="h5 text-white">GerakSehat</h3>
+          <p class="small">Proyek UAS Pemrograman Web 1 — tema kesehatan &amp; fitness tracker.</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6 text-white">Navigasi</h3>
+          <ul class="list-unstyled small">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="program.html">Program</a></li>
+            <li><a href="kalkulator.html">Kalkulator BMI</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6 text-white">Referensi</h3>
+          <ul class="list-unstyled small">
+            <li><a href="https://kemkes.go.id/id/" target="_blank" rel="noopener">Kementerian Kesehatan RI</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary mt-4">
+      <p class="small mb-0">&copy; 2026 GerakSehat. Dibuat untuk keperluan UAS Pemrograman Web 1.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>

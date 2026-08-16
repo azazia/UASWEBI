@@ -1,0 +1,307 @@
+/* =====================================================
+   GerakSehat — style.css
+   Design tokens: lihat komentar di bawah untuk palet & font
+   ===================================================== */
+
+:root {
+  /* Warna: terinspirasi suasana pagi & alam (bukan cream/terracotta template) */
+  --color-bg: #F6F7F2;
+  --color-bg-alt: #ECEFE6;
+  --color-ink: #16241F;
+  --color-ink-soft: #4C5A52;
+  --color-primary: #0F5C4C;      /* hijau tua - gerak, alam */
+  --color-primary-light: #1D7A66;
+  --color-accent: #F2A93B;       /* kuning matahari pagi */
+  --color-coral: #E8604C;        /* aksen hangat, dipakai terbatas */
+  --color-muted: #C9D6CC;
+  --color-card: #FFFFFF;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Work Sans', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 14px;
+  --radius-lg: 28px;
+  --shadow-soft: 0 12px 30px -14px rgba(22, 36, 31, 0.25);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-ink);
+  line-height: 1.6;
+}
+
+h1, h2, h3, .display-font {
+  font-family: var(--font-display);
+  color: var(--color-ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-weight: 700; }
+
+a { color: var(--color-primary); text-decoration: none; }
+a:hover { color: var(--color-primary-light); text-decoration: underline; }
+
+/* Fokus keyboard tetap kelihatan (aksesibilitas) */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Navbar ---------- */
+.navbar-geraksehat {
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-muted);
+}
+
+.navbar-brand-custom {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--color-primary) !important;
+}
+
+.navbar-geraksehat .nav-link {
+  color: var(--color-ink) !important;
+  font-weight: 500;
+  margin-left: 0.5rem;
+}
+
+.navbar-geraksehat .nav-link.active {
+  color: var(--color-primary) !important;
+  font-weight: 600;
+}
+
+/* ---------- Buttons ---------- */
+.btn-gerak {
+  background-color: var(--color-primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 1.6rem;
+  font-weight: 600;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+.btn-gerak:hover {
+  background-color: var(--color-primary-light);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.btn-gerak-outline {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.15s ease;
+}
+.btn-gerak-outline:hover {
+  background-color: var(--color-primary);
+  color: #fff;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 4.5rem 0 3rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.1;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  color: var(--color-primary);
+  font-weight: 500;
+}
+
+/* ---------- Signature element: Waktu Gerak timeline ---------- */
+.waktu-gerak {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  margin-top: 2.5rem;
+}
+
+.waktu-slot {
+  flex: 1 1 0;
+  min-width: 150px;
+  background-color: var(--color-card);
+  padding: 1.4rem 1.2rem;
+  border-right: 1px solid var(--color-muted);
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+.waktu-slot:last-child { border-right: none; }
+
+.waktu-slot .jam {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--color-ink-soft);
+}
+
+.waktu-slot .label {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0.2rem 0 0.35rem;
+}
+
+.waktu-slot .aktivitas {
+  font-size: 0.88rem;
+  color: var(--color-ink-soft);
+}
+
+.waktu-slot.aktif {
+  background-color: var(--color-primary);
+}
+.waktu-slot.aktif .jam,
+.waktu-slot.aktif .aktivitas { color: #DCEAE5; }
+.waktu-slot.aktif .label { color: #fff; }
+.waktu-slot.aktif::before {
+  content: "Sekarang";
+  position: absolute;
+  top: 0.6rem;
+  right: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  background: var(--color-accent);
+  color: var(--color-ink);
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+/* ---------- Sections ---------- */
+.section { padding: 3.5rem 0; }
+.section-alt { background-color: var(--color-bg-alt); }
+
+.section-eyebrow {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  color: var(--color-coral);
+  font-weight: 500;
+}
+
+/* ---------- Cards ---------- */
+.card-gerak {
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-soft);
+  height: 100%;
+  border: 1px solid transparent;
+}
+
+/* ---------- Table ---------- */
+.table-gerak {
+  background-color: var(--color-card);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+}
+.table-gerak thead {
+  background-color: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.table-gerak td, .table-gerak th { vertical-align: middle; padding: 0.85rem 1rem; }
+
+/* ---------- Forms ---------- */
+.form-gerak label {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+.form-gerak .form-control,
+.form-gerak .form-select {
+  border: 1.5px solid var(--color-muted);
+  border-radius: var(--radius-sm);
+  padding: 0.65rem 0.9rem;
+}
+.form-gerak .form-control:focus,
+.form-gerak .form-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 0.2rem rgba(15, 92, 76, 0.15);
+}
+
+/* ---------- Kalkulator BMI ---------- */
+.hasil-bmi {
+  font-family: var(--font-mono);
+  background-color: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 2rem;
+  text-align: center;
+}
+.hasil-bmi .angka {
+  font-size: 3rem;
+  font-weight: 600;
+  line-height: 1;
+}
+.hasil-bmi .kategori {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  margin-top: 0.5rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+/* ---------- Footer ---------- */
+footer.footer-gerak {
+  background-color: var(--color-ink);
+  color: #D8E2DC;
+  padding: 2.5rem 0 1.5rem;
+}
+footer.footer-gerak a { color: #D8E2DC; }
+footer.footer-gerak a:hover { color: var(--color-accent); }
+
+/* ---------- Scroll reveal (motion, dipakai terbatas) ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Utility ---------- */
+.text-primary-custom { color: var(--color-primary); }
+.badge-gerak {
+  background-color: var(--color-accent);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .waktu-slot { border-right: none; border-bottom: 1px solid var(--color-muted); }
+  .waktu-slot:last-child { border-bottom: none; }
+}

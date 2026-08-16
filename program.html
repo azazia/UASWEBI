@@ -1,0 +1,159 @@
+<!--
+  Nama        : [ISI NAMA LENGKAP KAMU]
+  NIM         : [ISI NIM KAMU]
+  Kelas       : IF201
+  Mata Kuliah : Pemrograman Web 1 - UAS
+  Halaman     : Program Latihan
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Program Latihan — GerakSehat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-geraksehat sticky-top">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-custom" href="index.html">GerakSehat</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+          <li class="nav-item"><a class="nav-link active" href="program.html">Program</a></li>
+          <li class="nav-item"><a class="nav-link" href="kalkulator.html">Kalkulator BMI</a></li>
+          <li class="nav-item"><a class="nav-link" href="kontak.html">Kontak</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero pb-3">
+    <div class="container">
+      <p class="hero-eyebrow">7 hari, tanpa alat</p>
+      <h1 style="font-size: clamp(2rem, 4vw, 2.8rem);">Program Latihan Mingguan</h1>
+      <p class="fs-5 mt-3" style="max-width: 40rem;">
+        Jadwal ini dirancang ringan untuk pemula — bisa dilakukan di rumah, tanpa alat khusus.
+        Sesuaikan durasi dengan kemampuan tubuhmu, dan <strong>istirahat kalau perlu</strong>.
+      </p>
+    </div>
+  </header>
+
+  <!-- ===== TABEL JADWAL ===== -->
+  <section class="section pt-2">
+    <div class="container reveal">
+      <div class="table-responsive">
+        <table class="table table-gerak align-middle mb-0">
+          <thead>
+            <tr>
+              <th>Hari</th>
+              <th>Fokus</th>
+              <th>Durasi</th>
+              <th>Intensitas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Senin</td><td>Jalan cepat</td><td>20 menit</td><td>Ringan</td></tr>
+            <tr><td>Selasa</td><td>Peregangan tubuh atas</td><td>15 menit</td><td>Ringan</td></tr>
+            <tr><td>Rabu</td><td>Naik-turun tangga / squat ringan</td><td>15 menit</td><td>Sedang</td></tr>
+            <tr><td>Kamis</td><td>Istirahat aktif (jalan santai)</td><td>10 menit</td><td>Ringan</td></tr>
+            <tr><td>Jumat</td><td>Peregangan tubuh bawah</td><td>15 menit</td><td>Ringan</td></tr>
+            <tr><td>Sabtu</td><td>Latihan gabungan (jalan + peregangan)</td><td>25 menit</td><td>Sedang</td></tr>
+            <tr><td>Minggu</td><td>Istirahat penuh</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CARA MEMULAI (LIST) + AUDIO ===== -->
+  <section class="section section-alt">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-6 reveal">
+          <p class="section-eyebrow">Panduan singkat</p>
+          <h2 class="mb-3">Cara memulai</h2>
+          <ol class="fs-5">
+            <li>Pakai pakaian yang nyaman dan <strong>tidak ketat</strong>.</li>
+            <li>Mulai dengan pemanasan <em>5 menit</em> sebelum masuk ke latihan inti.</li>
+            <li>Ikuti durasi di tabel — boleh dikurangi kalau masih terasa berat.</li>
+            <li>Minum air putih secukupnya sebelum dan sesudah latihan.</li>
+            <li>Catat progres kamu lewat <a href="kalkulator.html">Kalkulator BMI</a> tiap beberapa minggu.</li>
+          </ol>
+        </div>
+        <div class="col-lg-6 reveal">
+          <div class="card-gerak">
+            <p class="section-eyebrow mb-1">Pengiring latihan</p>
+            <h3 class="h5 mb-3">Musik pengiring latihan</h3>
+            <audio controls class="w-100">
+              <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+              Browser kamu tidak mendukung tag audio.
+            </audio>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALERI GAMBAR ===== -->
+  <section class="section">
+    <div class="container reveal">
+      <p class="section-eyebrow">Galeri</p>
+      <h2 class="mb-4">Contoh gerakan sederhana</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <img src="assets/img/pexels-mart-production-7880198.jpg" class="img-fluid rounded-4 shadow-sm mb-2" alt="Contoh orang jalan cepat di area terbuka">
+          <p class="fw-semibold mb-0">Jalan cepat</p>
+        </div>
+        <div class="col-md-4">
+          <img src="assets/img/pexels-pavel-danilyuk-6926019.jpg
+          " class="img-fluid rounded-4 shadow-sm mb-2" alt="Contoh gerakan peregangan tubuh">
+          <p class="fw-semibold mb-0">Peregangan</p>
+        </div>
+        <div class="col-md-4">
+          <img src="assets/img/pexels-mart-production-8032893.jpg" class="img-fluid rounded-4 shadow-sm mb-2" alt="Contoh gerakan squat ringan">
+          <p class="fw-semibold mb-0">Squat ringan</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer-gerak">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-4">
+          <h3 class="h5 text-white">GerakSehat</h3>
+          <p class="small">Proyek UAS Pemrograman Web 1 — tema kesehatan &amp; fitness tracker.</p>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6 text-white">Navigasi</h3>
+          <ul class="list-unstyled small">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="program.html">Program</a></li>
+            <li><a href="kalkulator.html">Kalkulator BMI</a></li>
+            <li><a href="kontak.html">Kontak</a></li>
+          </ul>
+        </div>
+        <div class="col-md-4">
+          <h3 class="h6 text-white">Referensi</h3>
+          <ul class="list-unstyled small">
+            <li><a href="https://kemkes.go.id/id/" target="_blank" rel="noopener">Kementerian Kesehatan RI</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr class="border-secondary mt-4">
+      <p class="small mb-0">&copy; 2026 GerakSehat. Dibuat untuk keperluan UAS Pemrograman Web 1.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
